@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  padding: 30px;
+  background: #f1f5f9;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  color: #1e293b;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  background: #0f172a;
+  color: white;
+  padding: 16px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.header h1 {
+  margin: 0;
+  color: white;
+  font-size: 19px;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.controls select,
+.controls button,
+.header button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.controls button,
+.header button {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.controls button:hover,
+.header button:hover {
+  background: #1d4ed8;
+}
+
+#damagedTableContainer {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.damaged-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.damaged-table th {
+  background: #1e293b;
+  color: white;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+
+.damaged-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.damaged-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.damaged-table tr:hover td {
+  background: #eff6ff;
+}
+
+.damaged-table img {
+  width: 70px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.damagedDetailsBtn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.damagedDetailsBtn:hover {
+  background: #1d4ed8;
+}
+
+.detailsRow td {
+  background: #eff6ff;
+  padding: 20px !important;
+  color: #334155;
+  line-height: 1.8;
+}
+h2 {
+  margin-top: 35px;
+  margin-bottom: 15px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#monthlyTableContainer {
+  margin-top: 20px;
+}
+
+#damagedTableContainer {
+  margin-bottom: 40px;
+}

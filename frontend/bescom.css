@@ -1,0 +1,584 @@
+/* BESCOM-specific styles. Table/badge/card/button/input base styling now
+   lives in style.css's shared design system -- this file only adds the
+   bits unique to the BESCOM "Components" screen. */
+
+.bescom-summary {
+  margin: 20px 0;
+}
+
+.bescom-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.bescom-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bescom-toolbar input,
+.bescom-toolbar select {
+  margin: 0;
+}
+
+.bescom-table-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 4px 20px 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.bescom-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.bescom-actions button {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.bescom-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.bescom-qty-available {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.bescom-qty-low {
+  color: var(--color-warning);
+  font-weight: 700;
+}
+
+.bescom-qty-none {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.bescom-error {
+  color: #991b1b;
+  background: var(--color-danger-soft);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+
+.bescom-empty {
+  padding: 36px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.bescom-hint {
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  margin: 4px 8px 8px;
+}
+
+.bescom-optional {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .bescom-toolbar input,
+  .bescom-toolbar select {
+    width: 100%;
+  }
+  .bescom-table th,
+  .bescom-table td {
+    white-space: normal;
+  }
+}
+
+
+.bescom-inline-edit {
+  margin-top: 6px;
+}
+
+.bescom-inline-edit button {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+.bescom-weekly-report {
+  margin: 32px 0;
+}
+
+.bescom-weekly-report .bescom-section-header {
+  margin-top: 0;
+}
+
+#bescomComponentDate {
+  display: block;
+  margin-top: 6px;
+}
+
+/* BESCOM quantity alignment */
+.bescom-table th:nth-child(2),
+.bescom-table th:nth-child(3),
+.bescom-table th:nth-child(4),
+.bescom-table td:nth-child(2),
+.bescom-table td:nth-child(3),
+.bescom-table td:nth-child(4) {
+  text-align: center !important;
+}
+
+/* BESCOM date group headings */
+.bescom-table .bescom-date-heading td {
+  background: var(--color-navy-soft);
+  color: white;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* BESCOM quantity alignment */
+.bescom-table th:nth-child(2),
+.bescom-table th:nth-child(3),
+.bescom-table th:nth-child(4),
+.bescom-table td:nth-child(2),
+.bescom-table td:nth-child(3),
+.bescom-table td:nth-child(4) {
+  text-align: center !important;
+}
+
+/* BESCOM date group headings */
+.bescom-table .bescom-date-heading td {
+  background: var(--color-navy-soft);
+  color: white;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* ================= BESCOM STOCK ADDITIONS ================= */
+
+.bescom-stock-panel,
+.bescom-calendar-panel {
+  background: #fff;
+  border: 1px solid #e4e8ef;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  box-shadow: 0 3px 12px rgba(20, 35, 60, 0.045);
+}
+
+.bescom-stock-heading h2,
+.bescom-calendar-heading h2 {
+  margin: 0 0 6px;
+  color: #182338;
+}
+
+.bescom-stock-heading p {
+  color: #68758a;
+  margin: 0 0 18px;
+}
+
+.stock-component-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 3px;
+}
+
+.stock-component-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e2e7ef;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  background: #fff;
+  min-width: 0;
+}
+
+.stock-component-option:has(input:checked) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.stock-component-option input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: #2563eb;
+}
+
+.stock-component-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stock-component-option strong {
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.stock-component-option small {
+  color: #64748b;
+}
+
+.stock-entry-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.stock-entry-fields label,
+.bescom-edit-modal label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.stock-entry-fields input,
+.bescom-edit-modal input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
+  padding: 9px 11px;
+  box-sizing: border-box;
+}
+
+.stock-entry-fields button {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock-entry-fields button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.stock-success {
+  display: block;
+  margin-top: 12px;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.bescom-calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.bescom-calendar-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bescom-calendar-heading button {
+  border: 1px solid #dbe2eb;
+  border-radius: 8px;
+  background: #fff;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.stock-calendar-weekdays,
+.stock-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  text-align: center;
+}
+
+.stock-calendar-weekdays {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stock-calendar-day,
+.stock-calendar-empty {
+  min-height: 42px;
+}
+
+.stock-calendar-day {
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  cursor: default;
+}
+
+.stock-calendar-day.has-stock {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stock-calendar-day.selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.stock-calendar-day:disabled {
+  opacity: 1;
+}
+
+.stock-calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.stock-calendar-legend span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #86efac;
+}
+
+.stock-calendar-details {
+  margin-top: 16px;
+  border-top: 1px solid #e5eaf1;
+  padding-top: 14px;
+  color: #475569;
+}
+
+.stock-calendar-details h3 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.stock-calendar-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.stock-calendar-entry span {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.stock-calendar-error {
+  color: #b91c1c;
+}
+
+.bescom-edit-modal {
+  position: relative;
+  max-width: 440px;
+}
+
+.bescom-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.bescom-edit-modal h3 {
+  padding-right: 30px;
+}
+
+.bescom-edit-modal input[readonly] {
+  background: #f1f5f9;
+  color: #166534;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .stock-entry-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .bescom-calendar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stock-calendar-weekdays,
+  .stock-calendar-days {
+    gap: 4px;
+  }
+
+  .stock-calendar-day,
+  .stock-calendar-empty {
+    min-height: 36px;
+  }
+
+  .bescom-stock-panel,
+  .bescom-calendar-panel {
+    padding: 15px;
+  }
+}
+
+
+/* BESCOM_NEW_COMPONENT_MODAL_STYLE_V1 */
+.bescom-new-component-modal {
+  position: relative;
+  width: min(94vw, 480px);
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 14px;
+}
+
+.bescom-new-component-modal h3 {
+  margin: 0 36px 6px 0;
+  color: #172554;
+  font-size: 21px;
+}
+
+.bescom-new-component-subtitle {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.bescom-new-component-modal label {
+  display: block;
+  margin: 13px 0 6px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bescom-new-component-modal input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.bescom-new-component-modal input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.bescom-new-component-error {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.bescom-new-component-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.bescom-new-component-actions button {
+  min-height: 39px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bescom-new-component-actions button:last-child {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.bescom-new-component-actions button:first-child {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+#addNewBescomComponentBtn {
+  white-space: nowrap;
+}
+
+.stock-calendar-day.has-stock {
+  cursor: pointer;
+}
+
+.stock-calendar-day:disabled {
+  cursor: default;
+}
+
+
+/* BESCOM STOCK DROPDOWN SPACING FIX */
+.stock-component-option > span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+.stock-component-option strong {
+    display: block;
+    line-height: 1.4;
+}
+.stock-component-option small {
+    display: block;
+    margin-top: 2px;
+    line-height: 1.5;
+    white-space: normal;
+}

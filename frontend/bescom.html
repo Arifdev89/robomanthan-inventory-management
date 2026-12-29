@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BESCOM Inventory | RoboManthan</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bescom.css" />
+  <style>
+/* BESCOM_CALENDAR_LAYOUT_FIX_V1 */
+
+.bescom-calendar-panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.bescom-calendar-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.bescom-calendar-heading h2 {
+  margin: 0;
+}
+
+.bescom-calendar-heading > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.bescom-calendar-heading > div button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+
+.bescom-calendar-heading > div button:hover {
+  background: #eaf2ff !important;
+  border-color: #64748b !important;
+}
+
+#stockCalendarMonth {
+  display: inline-block !important;
+  min-width: 135px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stock-calendar-weekdays,
+.stock-calendar-days {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  column-gap: 8px !important;
+  row-gap: 8px !important;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.stock-calendar-weekdays {
+  margin-bottom: 10px;
+}
+
+.stock-calendar-weekdays span {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 38px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stock-calendar-days {
+  grid-auto-rows: minmax(44px, auto);
+}
+
+.stock-calendar-day {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  box-sizing: border-box !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+.stock-calendar-day:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.stock-calendar-day.has-stock {
+  font-weight: 700;
+}
+
+.stock-calendar-day.selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.stock-calendar-legend,
+.stock-calendar-details {
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .bescom-calendar-panel {
+    padding: 12px;
+  }
+
+  .stock-calendar-weekdays,
+  .stock-calendar-days {
+    column-gap: 4px !important;
+    row-gap: 5px !important;
+  }
+
+  .stock-calendar-weekdays span {
+    font-size: 11px;
+  }
+
+  .stock-calendar-day {
+    min-height: 38px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* END_BESCOM_CALENDAR_LAYOUT_FIX_V1 */
+</style>
+</head>
+
+  <body>
+    <div class="navbar">
+      <h1>BESCOM Inventory</h1>
+      <div>
+        <button type="button" onclick="window.location.href = 'index.html'">Back to Dashboard</button>
+        <button type="button" id="addNewBescomComponentBtn" onclick="openAddComponentModal()">+ Add New Component</button>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <a href="index.html">Dashboard</a>
+      <a href="bescom.html" class="active">BESCOM</a>
+    </div>
+
+    <!-- Stock addition workflow -->
+    <section class="bescom-stock-panel">
+      <div class="bescom-stock-heading">
+        <div>
+          <h2>Add Stock</h2>
+          <p>Select one of your existing BESCOM components and record the stock received.</p>
+        </div>
+      </div>
+
+      <div id="stockComponentOptions" class="stock-component-options">
+        Loading existing components...
+      </div>
+
+      <div class="stock-entry-fields">
+        <div>
+          <label for="stockAdditionQuantity">Number of components</label>
+          <input id="stockAdditionQuantity" type="number" min="1" step="1" placeholder="Enter quantity" />
+        </div>
+        <div>
+          <label for="stockAdditionDate">Date received</label>
+          <input id="stockAdditionDate" type="date" />
+        </div>
+        <button type="button" id="addStockSubmit" onclick="submitBescomStockAddition()">Add Stock</button>
+      </div>
+      <div id="stockAdditionMessage" class="bescom-error" style="display:none"></div>
+    </section>
+
+    <section class="bescom-calendar-panel">
+      <div class="bescom-calendar-heading">
+        <h2>Stock Addition Calendar</h2>
+        <div>
+          <button type="button" onclick="changeStockCalendarMonth(-1)" aria-label="Previous month" style="font-size:24px;font-weight:700;line-height:1;min-width:38px;">&lt;</button>
+          <strong id="stockCalendarMonth"></strong>
+          <button type="button" onclick="changeStockCalendarMonth(1)" aria-label="Next month" style="font-size:24px;font-weight:700;line-height:1;min-width:38px;">&gt;</button>
+        </div>
+      </div>
+      <div class="stock-calendar-weekdays">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="stockCalendarDays" class="stock-calendar-days"></div>
+      <div class="stock-calendar-legend"><span></span> Stock added on this date</div>
+      <div id="stockCalendarDetails" class="stock-calendar-details">
+        Select a highlighted date to view stock additions.
+      </div>
+    </section>
+
+    <div id="bescomSummary" style="display:none"></div>
+
+    <div id="bescomError" class="bescom-error" style="display: none"></div>
+
+    <!-- ===== Components section ===== -->
+    <div class="bescom-section-header">
+      <div>
+        <h2>Components</h2>
+        <label for="bescomComponentDate">Date</label>
+        <input type="date" id="bescomComponentDate" onchange="onBescomDateChange()" />
+      </div>
+      <div class="bescom-toolbar">
+        <input
+          type="text"
+          id="componentSearch"
+          placeholder="Search components by name or ID"
+          onkeyup="onComponentSearch()"
+        />
+        <select id="componentCategoryFilter" onchange="onComponentSearch()">
+          <option value="">All categories</option>
+        </select>
+        <button id="addComponentBtn" onclick="openAddComponentModal()" style="display: none">
+          + Add New Component
+        </button>
+      </div>
+    </div>
+    <div id="bescomComponentsContainer" class="bescom-table-container">Loading...</div>
+
+    <div class="bescom-section-header">
+      <button id="bescomDownloadReportBtn" type="button" onclick="downloadBescomReport()">Download Report</button>
+    </div>
+    <div id="bescomReportStatus" class="bescom-error" style="display: none"></div>
+
+    <!-- ===== Edit Component Stock Modal ===== -->
+    <div id="componentModal" class="modal" style="display:none">
+      <div class="modal-content bescom-edit-modal">
+        <button type="button" class="bescom-modal-close" onclick="closeComponentModal()" aria-label="Close">&times;</button>
+        <h3 id="componentModalTitle">Edit Component Stock</h3>
+        <p class="bescom-hint" id="editComponentName"></p>
+
+        <label for="componentFormQuantity">Total Stocks</label>
+        <input id="componentFormQuantity" type="number" min="0" step="1" />
+
+        <label for="componentFormUsed">Stocks Used</label>
+        <input id="componentFormUsed" type="number" min="0" step="1" />
+
+        <label for="componentFormDamaged">Quantity Damaged</label>
+        <input id="componentFormDamaged" type="number" min="0" step="1" />
+
+        <label for="componentFormDamageReason">Damage Reason</label>
+        <input id="componentFormDamageReason" type="text"
+               placeholder="Enter reason for damaged stock" maxlength="500" />
+
+        <label for="componentFormRemaining">Remaining</label>
+        <input id="componentFormRemaining" type="number" readonly />
+
+        <div id="componentFormError" class="bescom-error" style="display:none"></div>
+        <button type="button" onclick="submitComponentForm()">Save Changes</button>
+      </div>
+    </div>
+
+
+    <script src="config.js"></script>
+    <script src="bescom.js"></script>
+  
+  <div id="newBescomComponentModal" class="modal" style="display:none">
+    <div class="modal-content bescom-new-component-modal">
+      <button type="button" class="bescom-modal-close" onclick="closeNewBescomComponentModal()">&times;</button>
+      <h3>Add New Component</h3>
+      <p class="bescom-new-component-subtitle">Create a new component without changing existing stock records.</p>
+
+      <label for="newBescomComponentName">Component Name *</label>
+      <input id="newBescomComponentName" type="text" placeholder="Enter component name" />
+
+      <label for="newBescomComponentCode">Component Code (optional)</label>
+      <input id="newBescomComponentCode" type="text" placeholder="Leave blank to generate automatically" />
+
+      <label for="newBescomComponentCategory">Category</label>
+      <input id="newBescomComponentCategory" type="text" placeholder="Enter category" />
+
+      <label for="newBescomComponentQuantity">Total Stocks</label>
+      <input id="newBescomComponentQuantity" type="number" min="0" step="1" value="0" />
+
+      <label for="newBescomComponentDamaged">Quantity Damaged</label>
+      <input id="newBescomComponentDamaged" type="number" min="0" step="1" value="0" />
+
+      <label for="newBescomComponentDamageReason">Damage Reason (optional)</label>
+      <input id="newBescomComponentDamageReason" type="text" placeholder="Enter reason if applicable" />
+
+      <div id="newBescomComponentError" class="bescom-new-component-error" style="display:none"></div>
+
+      <div class="bescom-new-component-actions">
+        <button type="button" onclick="closeNewBescomComponentModal()">Cancel</button>
+        <button type="button" onclick="submitNewBescomComponent()">Add Component</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

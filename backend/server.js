@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 require("dotenv").config();
 
 const { Pool } = require("pg");
@@ -2977,6 +2977,124 @@ app.post("/bescom/stock-additions", authenticateToken, requireBescomComponentEdi
   }
 });
 
+/* ---------------- BESCOM Stock Addition Delete ---------------- */
+
+app.delete("/bescom/stock-additions/:id", authenticateToken, requireBescomComponentEditor, async (req, res) => {
+  const client = await pool.connect();
+
+  try {
+    const historyId = Number(req.params.id);
+
+    if (!Number.isInteger(historyId) || historyId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid stock addition record"
+      });
+    }
+
+    await client.query("BEGIN");
+
+    const history = await client.query(
+      `SELECT id, component_id AS "componentId",
+              quantity, received_date AS "receivedDate"
+       FROM bescom_component_stock_history
+       WHERE id = $1
+       FOR UPDATE`,
+      [historyId]
+    );
+
+    if (history.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({
+        success: false,
+        message: "Stock addition record not found"
+      });
+    }
+
+    const addition = history.rows[0];
+
+    const component = await client.query(
+      `SELECT component_id, name, total_quantity,
+              issued_quantity, damaged_quantity
+       FROM bescom_components
+       WHERE component_id = $1
+       FOR UPDATE`,
+      [addition.componentId]
+    );
+
+    if (component.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({
+        success: false,
+        message: "Component not found"
+      });
+    }
+
+    const stock = component.rows[0];
+
+    const remainingTotal =
+      Number(stock.total_quantity) - Number(addition.quantity);
+
+    const committedQuantity =
+      Number(stock.issued_quantity) + Number(stock.damaged_quantity);
+
+    if (remainingTotal < committedQuantity) {
+      await client.query("ROLLBACK");
+
+      return res.status(409).json({
+        success: false,
+        message: "This stock addition cannot be deleted because some of its quantity has already been issued or damaged."
+      });
+    }
+
+    await client.query(
+      `UPDATE bescom_components
+       SET total_quantity = total_quantity - $1,
+           updated_at = NOW()
+       WHERE component_id = $2`,
+      [addition.quantity, addition.componentId]
+    );
+
+    await client.query(
+      `DELETE FROM bescom_component_stock_history
+       WHERE id = $1`,
+      [historyId]
+    );
+
+    await logAudit(client, {
+      actorEmail: req.user ? req.user.email : null,
+      actorRole: req.user ? req.user.role : null,
+      action: "BESCOM_STOCK_ADDITION_DELETED",
+      description: `${addition.quantity} stock addition deleted from ${stock.name}`,
+      metadata: {
+        historyId,
+        componentId: addition.componentId,
+        quantity: Number(addition.quantity),
+        receivedDate: String(addition.receivedDate).slice(0, 10)
+      }
+    });
+
+    await client.query("COMMIT");
+
+    res.json({
+      success: true,
+      message: "Stock addition deleted successfully"
+    });
+
+  } catch (err) {
+    await client.query("ROLLBACK");
+
+    console.error("BESCOM stock addition delete error:", err);
+
+    res.status(500).json({
+      success: false,
+      message: "Could not delete stock addition"
+    });
+
+  } finally {
+    client.release();
+  }
+});
 /* ---------------- BESCOM Four-field Edit ---------------- */
 
 app.put("/bescom/components/:id/stock-edit", authenticateToken, requireBescomComponentEditor, async (req, res) => {

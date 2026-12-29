@@ -582,3 +582,35 @@
     line-height: 1.5;
     white-space: normal;
 }
+/* BESCOM stock calendar delete button */
+.stock-calendar-entry {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stock-calendar-entry-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.stock-calendar-delete-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 13px;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock-calendar-delete-btn:hover {
+  background: #b91c1c;
+}
+
+.stock-calendar-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

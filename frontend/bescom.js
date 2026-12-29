@@ -1098,7 +1098,7 @@ function showStockCalendarDate(date) {
   renderStockCalendarDetails(selectedStockCalendarDate);
 }
 
-/* Always match the selected date against normalized API dates. */
+/* Display stock additions with individual delete buttons. */
 function renderStockCalendarDetails(date) {
   const details = document.getElementById("stockCalendarDetails");
   if (!details) return;
@@ -1106,7 +1106,10 @@ function renderStockCalendarDetails(date) {
   const selectedDate = String(date || "").slice(0, 10);
 
   const additions = (stockAdditionHistory || []).filter((item) => {
-    const itemDate = String(item.receivedDate || item.received_date || "").slice(0, 10);
+    const itemDate = String(
+      item.receivedDate || item.received_date || ""
+    ).slice(0, 10);
+
     return itemDate === selectedDate;
   });
 
@@ -1116,24 +1119,91 @@ function renderStockCalendarDetails(date) {
   }
 
   details.innerHTML = `
-    <h3>Stock received on ${selectedDate}</h3>
+    <h3>Stock received on ${bescomEscape(selectedDate)}</h3>
+
     ${additions.map((item) => {
       const componentName = item.componentName || item.name || "Component";
       const quantity = Number(item.quantity || 0);
+      const historyId = Number(item.id);
 
       return `
         <div class="stock-calendar-entry">
-          <strong>${bescomEscape(String(componentName))}</strong>
-          <span>+${quantity} units</span>
+          <div class="stock-calendar-entry-info">
+            <strong>${bescomEscape(String(componentName))}</strong>
+            <span>+${quantity} units</span>
+          </div>
+
+          <button
+            type="button"
+            class="stock-calendar-delete-btn"
+            data-stock-delete-id="${historyId}"
+            ${!Number.isInteger(historyId) || historyId <= 0 ? "disabled" : ""}
+          >
+            Delete
+          </button>
         </div>
       `;
     }).join("")}
   `;
 }
 
+/* Delete a stock addition and refresh the calendar. */
+async function deleteStockAddition(historyId) {
+  historyId = Number(historyId);
+
+  if (!Number.isInteger(historyId) || historyId <= 0) return;
+
+  if (!confirm(
+    "Are you sure you want to delete this stock addition? The added quantity will also be deducted from total stock."
+  )) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${API_URL}/bescom/stock-additions/${historyId}`,
+      {
+        method: "DELETE",
+        headers: authHeaders()
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Could not delete stock addition");
+    }
+
+    await loadStockAdditionHistory();
+
+    if (typeof loadBescomComponents === "function") {
+      await loadBescomComponents();
+    }
+
+    alert("Stock addition deleted successfully.");
+
+  } catch (error) {
+    console.error("Delete stock addition error:", error);
+    alert(error.message || "Could not delete stock addition.");
+  }
+}
 /* Calendar buttons use delegated clicks, so selection works after rerendering. */
 if (!window.__bescomCalendarClickHandlerInstalled) {
   document.addEventListener("click", function (event) {
+    const deleteButton = event.target.closest("[data-stock-delete-id]");
+
+    if (deleteButton) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const historyId = Number(
+        deleteButton.getAttribute("data-stock-delete-id")
+      );
+
+      deleteStockAddition(historyId);
+      return;
+    }
+
     const button = event.target.closest("[data-stock-date]");
     if (!button) return;
 
